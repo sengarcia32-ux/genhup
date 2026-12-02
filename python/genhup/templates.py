@@ -7,17 +7,25 @@ web app is generated from — so a line added once shows up in both apps.
 from __future__ import annotations
 
 import json
+import sys
 from pathlib import Path
 from typing import Any, Dict
 
 _PACKAGE_DIR = Path(__file__).resolve().parent
 
-# Looked up in order: repo layout first, then copies shipped beside the package.
-_CANDIDATES = (
-    _PACKAGE_DIR.parent.parent / "data" / "templates.json",
-    _PACKAGE_DIR.parent / "data" / "templates.json",
-    _PACKAGE_DIR / "data" / "templates.json",
-)
+
+def _candidates() -> tuple[Path, ...]:
+    """Where the bank might be: inside a built .exe first, then the repo."""
+    paths = []
+    bundled = getattr(sys, "_MEIPASS", None)  # set by PyInstaller at runtime
+    if bundled:
+        paths.append(Path(bundled) / "data" / "templates.json")
+    paths += [
+        _PACKAGE_DIR.parent.parent / "data" / "templates.json",
+        _PACKAGE_DIR.parent / "data" / "templates.json",
+        _PACKAGE_DIR / "data" / "templates.json",
+    ]
+    return tuple(paths)
 
 REQUIRED_KEYS = (
     "TEMPLATES", "EMOJI", "HASHTAGS", "BADGES", "CONNECTORS",
@@ -30,10 +38,11 @@ class TemplateBankError(RuntimeError):
 
 
 def bank_path() -> Path:
-    for candidate in _CANDIDATES:
+    candidates = _candidates()
+    for candidate in candidates:
         if candidate.is_file():
             return candidate
-    looked = "\n  ".join(str(path) for path in _CANDIDATES)
+    looked = "\n  ".join(str(path) for path in candidates)
     raise TemplateBankError(
         "Hindi mahanap ang data/templates.json. Tiningnan ko dito:\n  " + looked
     )

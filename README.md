@@ -13,7 +13,8 @@ bubuksan mo ang AI mode).
 | | Paano buksan | Kailan gamitin |
 |---|---|---|
 | **Web** (`index.html`) | I-double-click, o buksan ang [live link](https://sengarcia32-ux.github.io/genhup/) | Mabilis, kahit sa phone, walang iinstall |
-| **Desktop** (`python/`) | `python -m genhup`, o i-double-click ang `GenHup.bat` | Native window, may paste-from-clipboard para sa screenshot |
+| **Desktop .exe** | [I-download ang GenHup.exe](https://github.com/sengarcia32-ux/genhup/releases/latest) at i-double-click | Walang kahit anong iinstall — kahit walang Python ang PC |
+| **Desktop (source)** | `python -m genhup`, o i-double-click ang `GenHup.bat` | Kung gusto mong baguhin ang code |
 
 Pareho silang bumabasa ng iisang `data/templates.json`, kaya ang linyang
 idadagdag mo doon ay lalabas sa dalawa. Tingnan ang [python/README.md](python/README.md)
@@ -70,6 +71,22 @@ browser ng PC na ito lang.
 
 ---
 
+## Ang .exe
+
+Nasa [Releases](https://github.com/sengarcia32-ux/genhup/releases/latest) ang
+`GenHup.exe` — isang file, ~19 MB, walang installer at walang Python na
+kailangan. I-download, i-double-click, ayun na.
+
+- Pwede mo itong kopyahin sa USB o ipadala sa ibang Windows PC.
+- Mga 2–3 segundo ang unang pagbukas; nag-aalis muna ito ng sarili sa temporary
+  folder bago lumabas ang window.
+- Baka magreklamo muna ang Windows SmartScreen o antivirus kapag bagong
+  download: karaniwan ito sa mga .exe na walang bayad na code-signing
+  certificate. **More info → Run anyway**, o i-build mo mismo:
+  `python tools/build_exe.py`.
+- Nasa `%APPDATA%\GenHup\settings.json` pa rin ang settings mo, hindi sa loob
+  ng .exe, kaya hindi mawawala kapag pinalitan mo ng bagong bersyon.
+
 ## AI mode (optional)
 
 Default ay **offline templates**: malaking bank ng mga linya na hinahalo kada
@@ -112,6 +129,8 @@ assets/js/app.js        UI wiring at localStorage
 python/genhup/          ang desktop app (Tkinter + Pillow)
 python/tests/           python -m unittest discover -s tests
 GenHup.bat              double-click para buksan ang desktop app
+tools/build_exe.py      gumagawa ng dist/GenHup.exe (PyInstaller)
+tools/make_icon.py      gumagawa ng assets/genhup.ico
 
 tests/                  node --test
 docs/superpowers/       design at implementation plan

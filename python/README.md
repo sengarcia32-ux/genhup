@@ -3,6 +3,13 @@
 Parehong generator ng web version, pero native window at hindi na kailangan ng
 browser. Pareho rin ang pinagkukunan ng mga linya: `data/templates.json`.
 
+## Ayaw mag-install ng Python?
+
+Kunin ang `GenHup.exe` sa
+[Releases](https://github.com/sengarcia32-ux/genhup/releases/latest) —
+isang file lang, walang installer. Ang nasa ibaba ay para sa pagpapatakbo
+mula sa source.
+
 ## Pagpapatakbo
 
 ```powershell
@@ -47,6 +54,18 @@ naglagay ka — wala ito sa repo at hindi napupunta sa git.
 Inaalis ang emoji sa teksto ng poster dahil kahon lang ang nilalabas ng mga
 desktop font para dito. Ang caption na kinokopya mo para sa Facebook ay buo pa
 rin ang emoji.
+
+## Paggawa ng .exe
+
+```powershell
+python -m pip install pyinstaller
+python tools/build_exe.py
+```
+
+Lalabas ito sa `dist/GenHup.exe` (~19 MB, isang file). Sa Windows ito dapat
+i-build kung Windows ang target — hindi marunong mag-cross-build ang
+PyInstaller. Kasama na sa loob ang `data/templates.json`, kaya kumpleto ito
+kahit ilipat mo sa ibang PC.
 
 ## Tests
 

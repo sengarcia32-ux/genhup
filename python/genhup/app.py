@@ -830,22 +830,40 @@ class GenHupApp(tk.Tk):
         self.set_status("Nakopya na — pwede ka nang mag-paste.")
 
 
+def _fail(message: str) -> int:
+    """
+    A packaged build has no console, so a startup problem has to be shown in a
+    window — otherwise the app just seems to do nothing when double-clicked.
+    """
+    print(f"GenHup: {message}")
+    try:
+        root = tk.Tk()
+        root.withdraw()
+        messagebox.showerror("GenHup", message)
+        root.destroy()
+    except Exception:  # noqa: BLE001 - no display at all; the print will do
+        pass
+    return 1
+
+
 def main() -> int:
     try:
         get_bank()
     except TemplateBankError as err:
-        print(f"GenHup: {err}")
-        return 1
+        return _fail(str(err))
 
     try:
         import PIL  # noqa: F401
     except ImportError:
-        print(
-            "GenHup: kailangan ng Pillow para sa photo at poster.\n"
-            "  pip install -r python/requirements.txt"
+        return _fail(
+            "Kailangan ng Pillow para sa photo at poster.\n\n"
+            "pip install -r python/requirements.txt"
         )
-        return 1
 
-    app = GenHupApp()
+    try:
+        app = GenHupApp()
+    except Exception as err:  # noqa: BLE001
+        return _fail(f"Hindi mabuksan ang window:\n\n{err}")
+
     app.mainloop()
     return 0
