@@ -188,7 +188,9 @@
       setStatus("May sarili kang edit — pindutin ang Generate kung gusto mong palitan.");
       return;
     }
-    if (el["opt-ai"].checked) {
+    // Only AI mode that can actually bill holds the refresh back; with no key
+    // saved it would just fall back to the offline engine anyway.
+    if (el["opt-ai"].checked && el["f-apikey"].value.trim()) {
       setStatus("Pindutin ang Generate para sa bagong sulat ng AI.");
       return;
     }

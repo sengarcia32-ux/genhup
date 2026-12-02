@@ -614,7 +614,9 @@ class GenHupApp(tk.Tk):
         if self.output.get("1.0", "end").strip() != self.last_post.caption.strip():
             self.set_status("May sarili kang edit — pindutin ang Generate kung gusto mong palitan.")
             return
-        if self.use_ai_var.get():
+        # Only AI mode that can actually bill holds the refresh back; with no
+        # key saved it would just fall back to the offline engine anyway.
+        if self.use_ai_var.get() and self.api_entry.get().strip():
             self.set_status("Pindutin ang Generate para sa bagong sulat ng AI.")
             return
         self._paint_post(self.generator.generate(self.current_options()))
