@@ -132,3 +132,12 @@ npm test
 - Ang photo ay binabasa gamit ang `FileReader` at hindi umaalis sa PC mo.
 - Walang analytics, walang tracking, walang server.
 - Tanging ang AI mode ang may padalang data palabas, at ikaw ang nagbubukas nito.
+
+---
+
+## Kapag nag-update ka ng code
+
+Ang mga asset link sa `index.html` ay may `?v=1.1.0`. Kapag nagbago ka ng CSS o
+JS at naka-publish ito sa GitHub Pages, taasan mo ang numerong iyon (hal.
+`?v=1.1.1`) para hindi luma ang nakikita ng browser ng mga nagbubukas nito.
+Hindi ito kailangan kung lokal mo lang binubuksan ang `index.html`.
