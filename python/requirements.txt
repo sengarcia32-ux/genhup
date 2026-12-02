@@ -1,0 +1,3 @@
+# GenHup desktop app
+# Tkinter ships with Python; only the image work needs a package.
+Pillow>=10.0.0

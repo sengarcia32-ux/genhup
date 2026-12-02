@@ -8,6 +8,17 @@ photo mula sa sarili mong files at ang contact / resellership footer mo.
 Walang iinstall. Walang account. Walang internet na kailangan (maliban kung
 bubuksan mo ang AI mode).
 
+## Dalawang bersyon, iisang utak
+
+| | Paano buksan | Kailan gamitin |
+|---|---|---|
+| **Web** (`index.html`) | I-double-click, o buksan ang [live link](https://sengarcia32-ux.github.io/genhup/) | Mabilis, kahit sa phone, walang iinstall |
+| **Desktop** (`python/`) | `python -m genhup`, o i-double-click ang `GenHup.bat` | Native window, may paste-from-clipboard para sa screenshot |
+
+Pareho silang bumabasa ng iisang `data/templates.json`, kaya ang linyang
+idadagdag mo doon ay lalabas sa dalawa. Tingnan ang [python/README.md](python/README.md)
+para sa desktop version.
+
 ![type](https://img.shields.io/badge/runs-offline-22c55e) ![deps](https://img.shields.io/badge/dependencies-none-blue)
 
 ---
@@ -87,28 +98,45 @@ Mahalaga:
 ## Mga file
 
 ```
-index.html              ang buong UI
+data/templates.json     ANG TEMPLATE BANK — dito ka magdagdag ng sariling linya
+tools/build_templates.py  ginagawang assets/js/templates.js ang JSON sa itaas
+
+index.html              ang buong web UI
 assets/css/styles.css   itsura, light at dark
-assets/js/templates.js  ang template bank (dito mo idagdag ang sarili mong linya)
+assets/js/templates.js  generated mula sa JSON — huwag i-edit nang direkta
 assets/js/generator.js  slot picking, anti-repeat, footer, hashtags
 assets/js/ai.js         optional Claude path, may fallback
 assets/js/poster.js     canvas poster composer
 assets/js/app.js        UI wiring at localStorage
+
+python/genhup/          ang desktop app (Tkinter + Pillow)
+python/tests/           python -m unittest discover -s tests
+GenHup.bat              double-click para buksan ang desktop app
+
 tests/                  node --test
 docs/superpowers/       design at implementation plan
 ```
 
 ### Pagdagdag ng sarili mong linya
 
-Buksan ang `assets/js/templates.js`. Bawat post type at lengguwahe ay may
-`pools` — dagdagan mo lang ng string ang alinmang pool:
+Buksan ang **`data/templates.json`** — ito ang iisang pinagmumulan ng dalawang
+app. Bawat post type at lengguwahe ay may `pools`; dagdagan mo lang ng string
+ang alinmang pool:
 
-```js
-hook: [
+```json
+"hook": [
   "Another happy customer today! 🥰",
   "Dagdag mo dito ang sarili mong style. ✨"
 ]
 ```
+
+Pagkatapos, patakbuhin ito para masundan ng web version:
+
+```powershell
+python tools/build_templates.py
+```
+
+Gumagana agad ang desktop app sa bagong linya — diretso itong nagbabasa ng JSON.
 
 Ang mga `{brand}`, `{item}`, `{client}`, `{mentions}`, `{window}`, `{reason}`,
 `{whatsnew}`, `{hours}` at `{slots}` ay pinapalitan ng nilagay mo sa form.
@@ -123,7 +151,11 @@ lumalabas ang mga pangit na kalahating pangungusap.
 npm test
 ```
 
-(o `node --test tests/` — walang dependency na kailangan)
+```powershell
+cd python; python -m unittest discover -s tests
+```
+
+(walang dependency na kailangan ang JS tests; Pillow lang ang sa Python)
 
 ---
 
