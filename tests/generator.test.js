@@ -63,14 +63,19 @@ test("lines needing data the user did not give are dropped", () => {
   }
 });
 
-test("mentioned names appear in the long caption", () => {
+test("mentioned names always appear, in every type and length", () => {
   G.resetMemory();
-  let seen = 0;
-  for (let i = 0; i < 40; i += 1) {
-    const out = G.generatePost({ ...base, mentions: "ate jen, kuya mark" });
-    if (out.caption.includes("@Ate Jen at @Kuya Mark")) seen += 1;
+  for (const type of T.TYPES) {
+    for (const length of T.LENGTHS) {
+      for (let i = 0; i < 15; i += 1) {
+        const out = G.generatePost({ ...base, type, length, mentions: "ate jen, kuya mark" });
+        assert.ok(
+          out.caption.includes("@Ate Jen at @Kuya Mark"),
+          `${type}.${length} dropped the mentions:\n${out.caption}`
+        );
+      }
+    }
   }
-  assert.ok(seen > 0, "a long feedback post never used the mentions");
 });
 
 test("two consecutive generates with identical input differ", () => {

@@ -211,6 +211,15 @@
       })
       .filter(Boolean);
 
+    // If the user named people, the post must actually mention them, whatever
+    // structure came up. Slide the thank-you line in just above the closing.
+    if (mentions && lines.join("\n").indexOf(mentions) === -1 && bank.pools.thanks) {
+      var thanksLine = renderSlot("thanks", bank.pools.thanks, fields, lang, keyPrefix, rng);
+      if (thanksLine) {
+        lines.splice(Math.max(0, lines.length - 1), 0, thanksLine);
+      }
+    }
+
     if (tone === "hype") {
       var flourish = pickFresh(
         keyPrefix + "|flourish",

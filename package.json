@@ -1,0 +1,11 @@
+{
+  "name": "genhup",
+  "version": "1.0.0",
+  "description": "Local generator for feedback, maintenance, update and online-status social posts, with photo poster export.",
+  "scripts": {
+    "test": "node --test tests/"
+  },
+  "keywords": ["caption-generator", "social-media", "taglish", "offline", "no-build"],
+  "license": "MIT",
+  "private": true
+}

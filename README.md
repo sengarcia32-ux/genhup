@@ -1,0 +1,128 @@
+# GenHup
+
+Isang maliit na app na tumatakbo **lokal sa PC mo** para gumawa ng mga ready-to-post
+caption: client feedback, maintenance announcement, update announcement, at
+"online na ako" status — short o long, Taglish / Tagalog / English — kasama ang
+photo mula sa sarili mong files at ang contact / resellership footer mo.
+
+Walang iinstall. Walang account. Walang internet na kailangan (maliban kung
+bubuksan mo ang AI mode).
+
+![type](https://img.shields.io/badge/runs-offline-22c55e) ![deps](https://img.shields.io/badge/dependencies-none-blue)
+
+---
+
+## Paano gamitin
+
+1. I-download o i-clone ang folder na ito.
+2. I-double-click ang **`index.html`**. Bubukas ito sa browser mo.
+3. Pumili ng tab: **Feedback**, **Maintenance**, **Update**, o **Online**.
+4. Punan ang mga detalye, pindutin ang **⚡ Generate**.
+5. **📋 Copy caption** → i-paste sa Facebook, at **⬇️ Download PNG** kung gusto mo ng poster.
+
+Hindi magugustuhan ang unang labas? Pindutin lang ang **🎲 Iba naman** — bagong
+kombinasyon kada pindot. (Shortcut: `Ctrl + Enter`.)
+
+> Kung mas gusto mo itong buksan bilang website (para magamit din sa phone sa
+> parehong WiFi), patakbuhin ito sa loob ng folder:
+>
+> ```powershell
+> python -m http.server 8123
+> ```
+>
+> tapos buksan ang `http://localhost:8123`.
+
+---
+
+## Ano ang kaya nito
+
+| | |
+|---|---|
+| **4 na post type** | Feedback / testimonial, maintenance notice, update announcement, online status |
+| **Short at long** | Short = 2–3 linya. Long = 5–7 linya na may hook, detalye, urgency at CTA |
+| **3 lengguwahe** | Taglish (default), Tagalog, English |
+| **3 tono** | Chill, Hype 🔥, Pro (walang emoji) |
+| **Mentions** | Isulat ang mga pangalan na pinaghiwalay ng comma — `ate jen, kuya mark` → `@Ate Jen at @Kuya Mark`, at laging kasama sa post |
+| **Photo** | Pumili o i-drag mula sa PC mo. Binabasa lokal — hindi ito umaakyat kahit saan |
+| **Poster** | 1080 × 1350 PNG. Pwedeng headline lang (kita ang photo), buong caption, o photo lang |
+| **Footer** | Contact, resellership, payment, open hours — isang beses mo lang itatype, naaalala na |
+| **Hashtags** | Awtomatiko bawat post type, pwedeng patayin |
+
+Lahat ng setting (brand name, contact, tono, lengguwahe, API key) ay naka-save sa
+browser ng PC na ito lang.
+
+---
+
+## AI mode (optional)
+
+Default ay **offline templates**: malaking bank ng mga linya na hinahalo kada
+generate, at may memory para hindi agad maulit ang kalalabas pa lang. Libre,
+instant, walang internet.
+
+Kung gusto mo ng tunay na bagong sulat kada pindot:
+
+1. Buksan ang **AI mode** na drawer.
+2. Ilagay ang Claude API key mo (mula sa [console.anthropic.com](https://console.anthropic.com)).
+3. I-check ang **Gamitin ang AI kapag nag-generate**.
+
+Mahalaga:
+
+- May **bayad** kada generate, ayon sa presyo ng Anthropic API.
+- Ang key ay nasa `localStorage` ng browser na ito lang, at sa
+  `api.anthropic.com` lang ipinapadala. Huwag gamitin ang AI mode sa PC na
+  hindi sa iyo.
+- Kapag may mali — walang internet, maling key, rate limit — awtomatikong
+  babalik sa offline engine, kaya laging may lalabas na post.
+- Ang footer at hashtags ay hindi kailanman ipinapasa sa AI: lokal na ikinakabit
+  para hindi mabago ang contact details mo.
+
+---
+
+## Mga file
+
+```
+index.html              ang buong UI
+assets/css/styles.css   itsura, light at dark
+assets/js/templates.js  ang template bank (dito mo idagdag ang sarili mong linya)
+assets/js/generator.js  slot picking, anti-repeat, footer, hashtags
+assets/js/ai.js         optional Claude path, may fallback
+assets/js/poster.js     canvas poster composer
+assets/js/app.js        UI wiring at localStorage
+tests/                  node --test
+docs/superpowers/       design at implementation plan
+```
+
+### Pagdagdag ng sarili mong linya
+
+Buksan ang `assets/js/templates.js`. Bawat post type at lengguwahe ay may
+`pools` — dagdagan mo lang ng string ang alinmang pool:
+
+```js
+hook: [
+  "Another happy customer today! 🥰",
+  "Dagdag mo dito ang sarili mong style. ✨"
+]
+```
+
+Ang mga `{brand}`, `{item}`, `{client}`, `{mentions}`, `{window}`, `{reason}`,
+`{whatsnew}`, `{hours}` at `{slots}` ay pinapalitan ng nilagay mo sa form.
+Kapag walang laman ang isang field, buong linya ang nilalaktawan — kaya hindi
+lumalabas ang mga pangit na kalahating pangungusap.
+
+---
+
+## Tests
+
+```powershell
+npm test
+```
+
+(o `node --test tests/` — walang dependency na kailangan)
+
+---
+
+## Privacy
+
+- Ang photo ay binabasa gamit ang `FileReader` at hindi umaalis sa PC mo.
+- Walang analytics, walang tracking, walang server.
+- Tanging ang AI mode ang may padalang data palabas, at ikaw ang nagbubukas nito.

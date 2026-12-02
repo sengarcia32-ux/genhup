@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GenHup — Post Generator</title>
+<meta name="description" content="Local generator for feedback, maintenance, update and online-status posts." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='78' font-size='78'%3E%F0%9F%93%A3%3C/text%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <span class="logo">📣</span>
+    <div>
+      <h1>GenHup</h1>
+      <p class="tagline">Feedback &amp; announcement generator — lokal, walang internet na kailangan.</p>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="engine-badge" class="pill pill-muted" title="Alin ang gumawa ng huling post">offline engine</span>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Post type">
+  <button class="tab is-active" data-type="feedback" role="tab" aria-selected="true">💬 Feedback</button>
+  <button class="tab" data-type="maintenance" role="tab" aria-selected="false">🛠️ Maintenance</button>
+  <button class="tab" data-type="update" role="tab" aria-selected="false">🚀 Update</button>
+  <button class="tab" data-type="online" role="tab" aria-selected="false">🟢 Online</button>
+</nav>
+
+<main class="layout">
+
+  <!-- ------------------------------------------------ controls -->
+  <section class="panel" aria-label="Post details">
+    <h2 class="panel-title">Mga detalye</h2>
+
+    <div class="field">
+      <label for="f-brand">Shop / page name</label>
+      <input id="f-brand" type="text" placeholder="hal. SemGarcia Shop" autocomplete="off" />
+    </div>
+
+    <div class="field" data-types="feedback update online">
+      <label for="f-item">Product o service</label>
+      <input id="f-item" type="text" placeholder="hal. Netflix premium slot" autocomplete="off" />
+    </div>
+
+    <div class="field" data-types="feedback">
+      <label for="f-client">Pangalan ng customer na nagbigay ng feedback</label>
+      <input id="f-client" type="text" placeholder="hal. Ate Jen" autocomplete="off" />
+    </div>
+
+    <div class="field" data-types="maintenance">
+      <label for="f-window">Oras ng maintenance</label>
+      <input id="f-window" type="text" placeholder="hal. 10PM - 12MN ngayong gabi" autocomplete="off" />
+    </div>
+
+    <div class="field" data-types="maintenance">
+      <label for="f-reason">Dahilan <span class="opt">(optional)</span></label>
+      <input id="f-reason" type="text" placeholder="hal. server upgrade" autocomplete="off" />
+    </div>
+
+    <div class="field" data-types="update">
+      <label for="f-whatsnew">Ano ang bago?</label>
+      <input id="f-whatsnew" type="text" placeholder="hal. mas mabilis na auto-renew" autocomplete="off" />
+    </div>
+
+    <div class="field" data-types="online">
+      <label for="f-hours">Oras na online ka <span class="opt">(optional)</span></label>
+      <input id="f-hours" type="text" placeholder="hal. 8AM - 9PM" autocomplete="off" />
+    </div>
+
+    <div class="field" data-types="online">
+      <label for="f-slots">Natitirang slots <span class="opt">(optional)</span></label>
+      <input id="f-slots" type="text" placeholder="hal. 3" autocomplete="off" />
+    </div>
+
+    <div class="field">
+      <label for="f-mentions">I-mention na tao <span class="opt">(paghiwalayin ng comma)</span></label>
+      <input id="f-mentions" type="text" placeholder="hal. ate jen, kuya mark" autocomplete="off" />
+      <p class="hint" id="mention-preview">Walang i-mention.</p>
+    </div>
+
+    <div class="field">
+      <span class="label">Haba ng post</span>
+      <div class="segmented" id="seg-length" role="group" aria-label="Haba">
+        <button class="is-active" data-value="short">Short sentence</button>
+        <button data-value="long">Long sentence</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">Tono</span>
+      <div class="segmented" id="seg-tone" role="group" aria-label="Tono">
+        <button class="is-active" data-value="chill">Chill</button>
+        <button data-value="hype">Hype 🔥</button>
+        <button data-value="pro">Pro (walang emoji)</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <span class="label">Lengguwahe</span>
+      <div class="segmented" id="seg-lang" role="group" aria-label="Lengguwahe">
+        <button class="is-active" data-value="taglish">Taglish</button>
+        <button data-value="tagalog">Tagalog</button>
+        <button data-value="english">English</button>
+      </div>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" id="opt-hashtags" checked />
+      <span>Isama ang hashtags</span>
+    </label>
+
+    <div class="field">
+      <span class="label">Photo <span class="opt">(mula sa PC mo)</span></span>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button"
+           aria-label="Pumili o i-drag ang larawan">
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <div class="dropzone-empty" id="dropzone-empty">
+          <span class="dz-icon">🖼️</span>
+          <strong>I-click para pumili ng photo</strong>
+          <span class="dz-sub">o i-drag mo dito — hindi ito umaalis sa PC mo</span>
+        </div>
+        <img id="photo-preview" alt="" hidden />
+      </div>
+      <div class="row" id="photo-actions" hidden>
+        <button class="btn btn-ghost" id="btn-remove-photo" type="button">Alisin ang photo</button>
+        <span class="hint" id="photo-name"></span>
+      </div>
+    </div>
+
+    <details class="drawer" id="footer-drawer" open>
+      <summary>Contact footer <span class="opt">(naka-save, isang beses lang itype)</span></summary>
+      <div class="field">
+        <label for="f-contact">For inquiries — contact details</label>
+        <textarea id="f-contact" rows="2" placeholder="FB: fb.com/semgarcia&#10;0912 345 6789"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-reseller">Resellership line</label>
+        <textarea id="f-reseller" rows="2" placeholder="Open pa ang reseller slots — DM for pricelist"></textarea>
+      </div>
+      <div class="field">
+        <label for="f-payment">Payment options</label>
+        <input id="f-payment" type="text" placeholder="GCash / Maya / BPI" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="f-openhours">Open hours</label>
+        <input id="f-openhours" type="text" placeholder="Lunes - Sabado, 8AM - 9PM" autocomplete="off" />
+      </div>
+    </details>
+
+    <details class="drawer" id="ai-drawer">
+      <summary>AI mode <span class="opt">(optional)</span></summary>
+      <p class="hint">
+        Kapag walang key, offline templates ang gamit — mabilis at libre. Kapag may key,
+        bawat pindot ay bagong sulat ng Claude. Ang key ay nasa browser lang ng PC na ito,
+        at sa Anthropic API lang ipinapadala.
+      </p>
+      <label class="check">
+        <input type="checkbox" id="opt-ai" />
+        <span>Gamitin ang AI kapag nag-generate</span>
+      </label>
+      <div class="field">
+        <label for="f-apikey">Claude API key</label>
+        <input id="f-apikey" type="password" placeholder="sk-ant-..." autocomplete="off" spellcheck="false" />
+      </div>
+      <p class="hint">Kumuha ng key sa console.anthropic.com. May bayad kada generate.</p>
+    </details>
+  </section>
+
+  <!-- ------------------------------------------------ output -->
+  <section class="panel" aria-label="Output">
+    <div class="panel-head">
+      <h2 class="panel-title">Resulta</h2>
+      <span class="pill pill-muted" id="char-count">0 characters</span>
+    </div>
+
+    <div class="actions">
+      <button class="btn btn-primary" id="btn-generate" type="button">⚡ Generate</button>
+      <button class="btn" id="btn-regenerate" type="button">🎲 Iba naman</button>
+      <button class="btn" id="btn-copy" type="button">📋 Copy caption</button>
+    </div>
+
+    <p class="status" id="status" role="status"></p>
+
+    <textarea id="output" class="output" rows="16" spellcheck="false"
+      placeholder="Pindutin ang Generate — lalabas dito ang caption, at pwede mo pa itong i-edit bago kopyahin."></textarea>
+
+    <div class="poster-head">
+      <h3 class="panel-title">Poster</h3>
+      <div class="actions actions-tight">
+        <button class="btn" id="btn-render" type="button">🖼️ I-render</button>
+        <button class="btn" id="btn-download" type="button">⬇️ Download PNG</button>
+      </div>
+    </div>
+    <div class="field">
+      <span class="label">Teksto sa poster</span>
+      <div class="segmented" id="seg-postertext" role="group" aria-label="Teksto sa poster">
+        <button class="is-active" data-value="headline">Headline lang (kita ang photo)</button>
+        <button data-value="full">Buong caption</button>
+        <button data-value="none">Photo lang</button>
+      </div>
+    </div>
+    <p class="hint">1080 × 1350 — bagay sa Facebook at Instagram post.</p>
+    <div class="canvas-wrap">
+      <canvas id="poster" width="1080" height="1350" aria-label="Poster preview"></canvas>
+    </div>
+  </section>
+</main>
+
+<footer class="sitefoot">
+  <span>GenHup — tumatakbo lokal sa PC mo. Walang data na umaalis maliban kung bukas ang AI mode.</span>
+</footer>
+
+<script src="assets/js/templates.js"></script>
+<script src="assets/js/generator.js"></script>
+<script src="assets/js/ai.js"></script>
+<script src="assets/js/poster.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
