@@ -23,6 +23,12 @@ bubuksan mo ang AI mode).
 Hindi magugustuhan ang unang labas? Pindutin lang ang **🎲 Iba naman** — bagong
 kombinasyon kada pindot. (Shortcut: `Ctrl + Enter`.)
 
+Kapag pinalitan mo ang **lengguwahe, tono, haba o tab**, agad na nagbabago ang
+post na nasa screen — hindi mo na kailangang pindutin ulit ang Generate. Dalawang
+beses lang ito hindi awtomatiko: kapag ikaw mismo ang nag-edit ng caption (hindi
+binubura ang sinulat mo) at kapag naka-on ang AI mode (may bayad kada generate,
+kaya ikaw ang magpapasya).
+
 > Kung mas gusto mo itong buksan bilang website (para magamit din sa phone sa
 > parehong WiFi), patakbuhin ito sa loob ng folder:
 >

@@ -176,6 +176,25 @@
     renderPoster();
   }
 
+  /*
+   * Changing the language, tone, length or post type should show that change
+   * straight away, not wait for another press of Generate. Two things hold it
+   * back: an edited caption (the user's own words are not thrown away) and AI
+   * mode (every regenerate there costs money, so that stays a deliberate press).
+   */
+  function autoRefresh() {
+    if (!state.lastResult) return;
+    if (el.output.value !== state.lastResult.caption) {
+      setStatus("May sarili kang edit — pindutin ang Generate kung gusto mong palitan.");
+      return;
+    }
+    if (el["opt-ai"].checked) {
+      setStatus("Pindutin ang Generate para sa bagong sulat ng AI.");
+      return;
+    }
+    paintResult(G.generatePost(collectOptions()));
+  }
+
   function missingRequired(opts) {
     if (opts.type === "maintenance" && !opts.fields.window.trim()) {
       return "Tip: ilagay ang oras ng maintenance para mas tiyak ang post.";
@@ -380,7 +399,9 @@
 
   el.tabs.addEventListener("click", function (event) {
     var tab = event.target.closest(".tab");
-    if (tab) setType(tab.getAttribute("data-type"));
+    if (!tab || tab.getAttribute("data-type") === state.type) return;
+    setType(tab.getAttribute("data-type"));
+    autoRefresh();
   });
 
   [
@@ -395,6 +416,7 @@
       setSegment(el[pair[0]], pair[1], button.getAttribute("data-value"));
       if (pair[1] === "lang") updateMentionPreview();
       if (pair[1] === "postertext") renderPoster();
+      else autoRefresh();
       saveSettings();
     });
   });

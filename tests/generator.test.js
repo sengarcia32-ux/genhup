@@ -78,6 +78,42 @@ test("mentioned names always appear, in every type and length", () => {
   }
 });
 
+test("each language writes its own wording, in every type", () => {
+  for (const type of T.TYPES) {
+    for (const length of T.LENGTHS) {
+      const byLang = {};
+      for (const lang of T.LANGS) {
+        G.resetMemory();
+        byLang[lang] = new Set();
+        for (let i = 0; i < 12; i += 1) {
+          byLang[lang].add(G.generatePost({ ...base, type, length, lang, hashtags: false }).caption);
+        }
+      }
+      for (const [a, b] of [["taglish", "tagalog"], ["taglish", "english"], ["tagalog", "english"]]) {
+        for (const caption of byLang[a]) {
+          assert.ok(
+            !byLang[b].has(caption),
+            `${type}.${length}: ${a} and ${b} produced the same caption:\n${caption}`
+          );
+        }
+      }
+    }
+  }
+});
+
+test("switching language changes the post for the same inputs", () => {
+  G.resetMemory();
+  const fields = { brand: "SemGarcia Shop", window: "10PM - 12MN", reason: "server upgrade" };
+  const seen = new Set();
+  for (const lang of T.LANGS) {
+    const out = G.generatePost({ type: "maintenance", length: "long", tone: "chill", lang, fields });
+    assert.strictEqual(out.lang, lang);
+    assert.match(out.caption, /10PM - 12MN/);
+    seen.add(out.caption);
+  }
+  assert.strictEqual(seen.size, 3, "two languages produced the same maintenance post");
+});
+
 test("two consecutive generates with identical input differ", () => {
   G.resetMemory();
   let previous = null;
